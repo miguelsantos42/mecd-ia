@@ -28,11 +28,11 @@ class ProblemInstance:
                 self.rides.append(Ride(i, data[0], data[1], data[2], data[3], data[4], data[5]))
 
 def load_all_files(folder_path="."):
-    """Carrega todos os ficheiros .in da pasta"""
+    """Load files .in from folder"""
     instances = {}
     for file in os.listdir(folder_path):
         if file.endswith(".in"):
-            print(f"A carregar {file}...")
+            print(f"Loading {file}...")
             instances[file] = ProblemInstance(os.path.join(folder_path, file))
     return instances
 
@@ -40,5 +40,5 @@ if __name__ == "__main__":
     base_dir = os.path.dirname(__file__) 
     data_path = os.path.normpath(os.path.join(base_dir, "..", "data"))
     
-    print(f"A carregar dados de: {data_path}")
+    print(f"Loading data from: {data_path}")
     datasets = load_all_files(data_path)
